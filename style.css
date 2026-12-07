@@ -1,5 +1,5 @@
 :root {
-  --main-color: #b91c1c;   /* 首里城の赤 */
+  --main-color: #4169e1;   /* 首里城の赤 */
   --bg-color: #fff8f0;
   --text-color: #222222;
 }
@@ -33,8 +33,12 @@ body {
 
 /* ★⑦ 穴埋め：ヘッダーに背景画像（images/cover.webp）を設定してみよう
    ここは自分で書く！ ヒントは教科書 p.277（7-2「CSSで装飾しよう」） */
-.site-header {
-
+.site-header {    
+	background-image: url("images/tyura.jpeg");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	height: 400px;
 }
 
 .container {
@@ -70,7 +74,7 @@ h2 {
 .map iframe,
 .video iframe {
   display: block;
-  width: 100%;
+  width: 60%;
   height: auto;
 }
 .map iframe {
