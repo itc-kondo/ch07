@@ -1,6 +1,6 @@
 :root {
-  --main-color: #b91c1c;   /* 首里城の赤 */
-  --bg-color: #fff8f0;
+  --main-color: #c81e1e;
+  --bg-color: #fffaf5;
   --text-color: #222222;
 }
 
@@ -25,16 +25,18 @@ body {
 }
 .site-header h1 {
   margin: 0;
-  font-size: clamp(1.5rem, 6vw, 2.2rem); /* 画面が狭いほど小さく */
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
 }
 .site-header p {
   margin: 4px 0 0;
 }
 
-/* ★⑦ 穴埋め：ヘッダーに背景画像（images/cover.webp）を設定してみよう
-   ここは自分で書く！ ヒントは教科書 p.277（7-2「CSSで装飾しよう」） */
 .site-header {
-
+  background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("images/header-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 64px 16px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 .container {
@@ -48,7 +50,6 @@ h2 {
   padding-left: 10px;
 }
 
-/* ===== 場所の表 ===== */
 .info {
   width: 100%;
   border-collapse: collapse;
@@ -65,8 +66,6 @@ h2 {
   white-space: nowrap;
 }
 
-/* ===== 埋め込み（iframe）をレスポンシブにする ===== */
-/* ★⑧ width="600" のままだと、スマホで画面からはみ出す。幅は 100%、高さは比率で決める */
 .map iframe,
 .video iframe {
   display: block;
@@ -85,19 +84,31 @@ h2 {
   color: #666666;
 }
 
-/* ===== お問い合わせフォーム ===== */
 .contact label {
   display: block;
   margin-top: 12px;
   font-weight: bold;
 }
 .contact input,
+.contact select,
 .contact textarea {
   width: 100%;
   padding: 8px;
   font-size: 1em;
   border: 1px solid #cccccc;
   border-radius: 4px;
+  background-color: #ffffff;
+}
+.contact .checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-weight: normal;
+  cursor: pointer;
+}
+.contact .checkbox input {
+  width: auto;
 }
 .contact button,
 .btn {
@@ -116,8 +127,49 @@ h2 {
   margin-top: 24px;
 }
 
-/* ===== PC（幅 800px 以上）では、表と地図を横並びに ===== */
+.spot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.spot-card {
+  background-color: #ffffff;
+  border: 1px solid #e5d5c5;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.spot-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.spot-body {
+  padding: 12px 16px;
+}
+
+.spot-body h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--main-color);
+}
+
+.spot-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
 @media (min-width: 800px) {
+  .site-header {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("images/ogp.jpg");
+    padding: 96px 16px;
+  }
   .location {
     display: flex;
     gap: 4%;
