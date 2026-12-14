@@ -1,5 +1,5 @@
 :root {
-  --main-color: #b91c1c;   /* 首里城の赤 */
+  --main-color: #2d765a;   /* 識名園の緑 */
   --bg-color: #fff8f0;
   --text-color: #222222;
 }
@@ -33,7 +33,7 @@ body {
 
 /* ★⑦ 穴埋め：ヘッダーに背景画像（images/cover.webp）を設定してみよう
    ここは自分で書く！ ヒントは教科書 p.277（7-2「CSSで装飾しよう」） */
-.site-header {
+.site-header { background-image: url(images/cover.webp);
 
 }
 
